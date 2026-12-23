@@ -61,9 +61,10 @@ export class Producto {
     return this.productosService.formatoPrecio(precio);
   }
 
-  linkPedido() {
+    linkPedido() {
     if (!this.producto) return '#';
-    const mensaje = `Hola SEWEN.MZL, quiero el ${this.producto.nombre}, talla ${this.tallaSeleccionada()}, color ${this.colorSeleccionado()}, ${this.formatoPrecio(this.producto.precio)}`;
+    const url = `${window.location.origin}/producto/${this.producto.id}`;
+    const mensaje = `Hola SEWEN.MZL, quiero pedir:\n\n${this.producto.nombre.trim()}\nTalla: ${this.tallaSeleccionada()}\nColor: ${this.colorSeleccionado()}\nPrecio: ${this.formatoPrecio(this.producto.precio)}\n\n${url}`;
     return linkWhatsapp(mensaje);
   }
 }

@@ -1,7 +1,7 @@
 export const TIENDA = {
   nombre: 'SEWEN.MZL',
   slogan: 'Elegancia que se mueve contigo',
-  whatsapp: '573000000000',
+  whatsapp: '573143658941',
   instagram: 'https://instagram.com/sewen.mzl',
   ciudad: 'Manizales, Colombia'
 };
