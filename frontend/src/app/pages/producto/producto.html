@@ -1,0 +1,52 @@
+@if (producto) {
+  <section class="detalle">
+    <a routerLink="/catalogo" class="volver">← Volver al catálogo</a>
+
+    <div class="detalle-grid">
+      <div class="detalle-img">
+        <img [src]="fotoActual()" [alt]="producto.nombre">
+      </div>
+
+      <div class="detalle-info">
+        <span class="categoria">{{ producto.categoria }}</span>
+        <h1>{{ producto.nombre }}</h1>
+        <p class="precio">{{ formatoPrecio(producto.precio) }}</p>
+        <p class="descripcion">{{ producto.descripcion }}</p>
+
+        <h3>Talla</h3>
+        <div class="opciones">
+          @for (talla of producto.tallas; track talla) {
+            <button
+              [class.activo]="tallaSeleccionada() === talla"
+              (click)="tallaSeleccionada.set(talla)">
+              {{ talla }}
+            </button>
+          }
+        </div>
+
+        <h3>Color</h3>
+        <div class="opciones">
+          @for (color of producto.colores; track color) {
+            <button
+              [class.activo]="colorSeleccionado() === color"
+              (click)="colorSeleccionado.set(color)">
+              <span class="punto" [style.background]="colorHex(color)"></span>
+              {{ color }}
+            </button>
+          }
+        </div>
+
+        <a class="btn-whatsapp" [href]="linkPedido()" target="_blank">
+          Pedir por WhatsApp
+        </a>
+
+        <p class="nota">Envíos a toda Colombia · Pago contraentrega en Manizales</p>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="detalle">
+    <h1>Producto no encontrado</h1>
+    <a routerLink="/catalogo" class="volver">← Volver al catálogo</a>
+  </section>
+}

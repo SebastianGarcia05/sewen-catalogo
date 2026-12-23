@@ -1,0 +1,34 @@
+<section class="contacto">
+  <h1>Contacto</h1>
+  <p class="subtitulo">Estamos para ayudarte</p>
+
+  <div class="tarjetas">
+    <a class="tarjeta" [href]="linkWhatsapp()" target="_blank">
+      <span class="icono">💬</span>
+      <h3>WhatsApp</h3>
+      <p>Escríbenos y te atendemos personalmente</p>
+      <span class="accion">Escribir ahora →</span>
+    </a>
+
+    <a class="tarjeta" [href]="tienda.instagram" target="_blank">
+      <span class="icono">📸</span>
+      <h3>Instagram</h3>
+      <p>&#64;sewen.mzl · Novedades y lanzamientos</p>
+      <span class="accion">Seguirnos →</span>
+    </a>
+
+    <div class="tarjeta">
+      <span class="icono">📍</span>
+      <h3>Ubicación</h3>
+      <p>{{ tienda.ciudad }}</p>
+      <span class="accion">Envíos a toda Colombia</span>
+    </div>
+
+    <div class="tarjeta">
+      <span class="icono">🕐</span>
+      <h3>Horario</h3>
+      <p>Lunes a sábado<br>9:00 a. m. a 7:00 p. m.</p>
+      <span class="accion">Respuesta el mismo día</span>
+    </div>
+  </div>
+</section>

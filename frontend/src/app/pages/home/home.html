@@ -1,0 +1,53 @@
+<section class="hero">
+  <div class="hero-texto">
+    <h1>SEWEN.MZL</h1>
+    <p class="subtitulo">Moda deportiva femenina</p>
+    <p class="linea">— ✦ —</p>
+    <h2>Elegancia que se<br>mueve contigo.</h2>
+    <a routerLink="/catalogo" class="btn">DESCUBRE NUESTRA COLECCIÓN →</a>
+  </div>
+  <div class="hero-img">
+  <img src="/img/hero/hero-principal.jpg" alt="SEWEN.MZL moda deportiva femenina">
+  </div>
+</section>
+
+<section class="beneficios">
+  <div>🚚<span>Envíos a todo el país</span></div>
+  <div>🛡️<span>Compra segura</span></div>
+  <div>💳<span>Pago contra entrega</span></div>
+  <div>🎧<span>Atención personalizada</span></div>
+</section>
+
+<section class="seccion">
+  <h2 class="titulo">Explora por categoría</h2>
+  <div class="categorias">
+    @for (cat of categorias; track cat.nombre) {
+      <a routerLink="/catalogo" [queryParams]="{ categoria: cat.nombre }" class="categoria">
+        <img [src]="cat.img" [alt]="cat.nombre">
+        <span>{{ cat.icono }} {{ cat.nombre }}</span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="seccion">
+  <div class="titulo-fila">
+    <h2 class="titulo">✦ Novedades</h2>
+    <a routerLink="/catalogo">Ver todo →</a>
+  </div>
+
+    <div class="productos">
+    @for (p of novedades(); track p.id) {
+      <article class="producto">
+        <div class="producto-img">
+          <a [routerLink]="['/producto', p.id]">
+            <img [src]="p.img" [alt]="p.nombre">
+          </a>
+          <button class="corazon">♡</button>
+        </div>
+        <h3><a [routerLink]="['/producto', p.id]">{{ p.nombre }}</a></h3>
+        <p>{{ formatoPrecio(p.precio) }}</p>
+      </article>
+    }
+  </div>
+</section>

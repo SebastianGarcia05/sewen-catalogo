@@ -1,0 +1,120 @@
+.detalle { padding: 28px 5% 60px; }
+
+.volver {
+  font-size: 13px;
+  color: #666;
+  display: inline-block;
+  margin-bottom: 22px;
+}
+
+.detalle-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.detalle-img img {
+  width: 100%;
+  height: min(55vh, 480px);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 18px;
+  display: block;
+  background: #f1f1f1;
+}
+
+.categoria {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #999;
+}
+
+.detalle-info h1 {
+  font-size: 36px;
+  font-style: italic;
+  margin: 8px 0;
+}
+
+.precio {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.descripcion {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 26px;
+}
+
+.detalle-info h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 20px 0 10px;
+}
+
+.opciones {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.opciones button {
+  padding: 10px 18px;
+  border-radius: 30px;
+  border: 1px solid #ddd;
+  background: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.opciones button.activo {
+  background: var(--black);
+  color: white;
+  border-color: var(--black);
+}
+
+.btn-whatsapp {
+  display: block;
+  text-align: center;
+  padding: 16px;
+  border-radius: 40px;
+  background: var(--black);
+  color: white;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 32px;
+}
+
+.nota {
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  margin-top: 14px;
+}
+
+@media (min-width: 900px) {
+  .detalle-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .detalle-img img { height: 640px; }
+  .detalle-info h1 { font-size: 46px; }
+}
+
+.opciones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.punto {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}

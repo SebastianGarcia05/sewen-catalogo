@@ -1,0 +1,39 @@
+<section class="catalogo">
+  <h1>Catálogo</h1>
+  <p class="subtitulo">Moda deportiva femenina</p>
+
+  <div class="filtros">
+    @for (cat of categorias; track cat) {
+      <button
+        [class.activo]="categoriaActiva() === cat"
+        (click)="categoriaActiva.set(cat)">
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <div class="productos">
+    @for (p of productosFiltrados(); track p.id) {
+      <article class="producto">
+        <div class="producto-img">
+          <a [routerLink]="['/producto', p.id]">
+            <img [src]="p.img" [alt]="p.nombre">
+          </a>
+          <button class="corazon">♡</button>
+        </div>
+
+        <span class="categoria">{{ p.categoria }}</span>
+
+        <h3><a [routerLink]="['/producto', p.id]">{{ p.nombre }}</a></h3>
+
+        <p class="precio">{{ formatoPrecio(p.precio) }}</p>
+
+        <a class="btn-whatsapp"
+           [href]="linkPedido(p.nombre)"
+           target="_blank">
+          Pedir por WhatsApp
+        </a>
+      </article>
+    }
+  </div>
+</section>

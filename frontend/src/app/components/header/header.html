@@ -1,0 +1,22 @@
+<header class="header">
+  <a routerLink="/" class="logo" (click)="cerrarMenu()">
+    <span class="logo-sw">SW</span>
+    <span class="logo-text">SEWEN<small>MZL ✦</small></span>
+  </a>
+
+  <button class="hamburguesa" (click)="toggleMenu()" aria-label="Abrir menú">
+    {{ menuAbierto() ? '✕' : '☰' }}
+  </button>
+
+  <nav class="nav" [class.abierto]="menuAbierto()">
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{exact:true}" (click)="cerrarMenu()">Inicio</a>
+    <a routerLink="/catalogo" routerLinkActive="activo" (click)="cerrarMenu()">Catálogo</a>
+    <a routerLink="/nosotros" routerLinkActive="activo" (click)="cerrarMenu()">Nosotros</a>
+    <a routerLink="/contacto" routerLinkActive="activo" (click)="cerrarMenu()">Contacto</a>
+  </nav>
+
+  <div class="iconos">
+    <span>⌕</span>
+    <span class="bolsa">👜<b>2</b></span>
+  </div>
+</header>
